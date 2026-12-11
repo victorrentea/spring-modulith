@@ -6,8 +6,8 @@ import lombok.Getter;
 import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.View;
 
-// ⚠️ Last resort: Join this to a query of another module to avoid N+1 queries
-// 🙁 You need to create this schema too + data if you join this view in your @ApplicationModuleTest
+// ⚠️ Last resort: Join this to a query of another module ONLY to avoid N+1 queries
+// 🙁 CONS: You need to create this schema too + data if you join this view in your @ApplicationModuleTest
 // ☺️ PRO: inventory-team might have a TestData populating the necessary tables so view works
 @Entity
 @View(query = """
