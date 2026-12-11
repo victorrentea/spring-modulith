@@ -40,11 +40,11 @@ class ArchUnitTest {
     rule.check(classes);
 
     // measure distance from ideal
-//    assertThat(rule.evaluate(classes).getFailureReport().getDetails()).hasSize(0);
+    assertThat(rule.evaluate(classes).getFailureReport().getDetails()).hasSize(0);
 
     // record initial violations in /src/test/resources/archunit
     // ❌ FAILS for new violations 🔼
-    // ✅ PASSES for same known violations 🟰
+    // ✅ PASSES for same known violations 🟰 2000
     // ✅ PASSES for less violations 🔽, and auto-updates the file
 //    FreezingArchRule.freeze(rule).check(classes);
   }
