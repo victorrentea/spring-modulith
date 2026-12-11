@@ -5,6 +5,7 @@ import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 import victor.training.modulith.inventory.StockUpdatedEvent;
 import victor.training.modulith.inventory.repo.StockRepo;
 
@@ -15,6 +16,7 @@ public class InitialData {
   private final ApplicationEventPublisher applicationEventPublisher;
 
   @EventListener(ApplicationStartedEvent.class)
+  @Transactional // without a transaction, the @ApplicationModuleListener would never fire
   void initialData() {
     Stock stock = stockRepo.save(new Stock()
         .productId(1L)

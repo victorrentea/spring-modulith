@@ -44,12 +44,13 @@ public class SearchApiE2ETest {
   }
 
   @Test
-  void returnsProductsMatchingName() {
+  void returnsProductsMatchingName() throws InterruptedException {
     long matchingProductId = createProductApi.createProduct(new CreateProductRequest("xa1", "", 0d));
     addStockApi.addStock(matchingProductId, 3);
     long notMatchingProductId = createProductApi.createProduct(new CreateProductRequest("b", "", 0d));
     addStockApi.addStock(notMatchingProductId, 3);
 
+    Thread.sleep(100); // let the async listener replicate inStock
     var results = searchApi.search(CRITERIA, null);
 
     assertThat(results)
@@ -59,12 +60,13 @@ public class SearchApiE2ETest {
   }
 
   @Test
-  void paginationWorks() {
+  void paginationWorks() throws InterruptedException {
     long matchId = createProductApi.createProduct(new CreateProductRequest("a1", "", 0d));
     addStockApi.addStock(matchId, 3);
     var noMatchId = createProductApi.createProduct(new CreateProductRequest("a2", "", 0d));
     addStockApi.addStock(noMatchId, 3);
 
+    Thread.sleep(100); // let the async listener replicate inStock
     PageRequest pageRequest = PageRequest.of(0, 1, ASC, "name");
     var results = searchApi.search(CRITERIA, pageRequest);
 
