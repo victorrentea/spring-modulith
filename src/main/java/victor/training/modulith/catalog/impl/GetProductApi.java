@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import victor.training.modulith.inventory.InventoryInternalApi;
+import victor.training.modulith.inventory.repo.StockRepo;
 
 @Slf4j
 @RestController
@@ -14,7 +15,7 @@ public class GetProductApi {
   private final ProductRepo productRepo;
   private final InventoryInternalApi inventoryInternalApi;
 
-  public record GetProductResponse(
+    public record GetProductResponse(
       long id,
       String name,
       String description,
@@ -27,7 +28,6 @@ public class GetProductApi {
   @GetMapping("catalog/{productId}")
   public GetProductResponse getProduct(@PathVariable long productId) {
     Product product = productRepo.findById(productId).orElseThrow();
-
     int stock = inventoryInternalApi.getStock(productId);
     return new GetProductResponse(product.id(),
         product.name(),
