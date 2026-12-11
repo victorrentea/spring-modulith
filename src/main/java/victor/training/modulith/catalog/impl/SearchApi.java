@@ -6,6 +6,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import victor.training.modulith.inventory.InventoryInternalApi;
 
 import java.util.List;
 
@@ -14,8 +15,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SearchApi {
   private final ProductRepo productRepo;
+    private final InventoryInternalApi inventoryInternalApi;
 
-  public record ProductSearchCriteria(String name, String description) { }
+    public record ProductSearchCriteria(String name, String description) { }
 
   public record ProductSearchResult(long id, String name) {  }
 
@@ -24,8 +26,13 @@ public class SearchApi {
       @RequestParam ProductSearchCriteria criteria,
       @RequestParam(required = false) PageRequest pageRequest) {
     // TODO only return items which are currently in stock
+    // Option A) for a long-lived modular monolith
+    // Option B) if you plan to eject microservices(separate DB) soon
+    // We will replicate the stock onto my side, so I don't have to hit them when I need to filter by whether I have stock or not.
+
     return productRepo.search(criteria.name, criteria.description, pageRequest)
         .stream()
+//❌    .filter(p->inventoryInternalApi.getStock(p.id()) > 0) // N+1 Query disaster vs DB(here),API(ms)
         .map(e -> new ProductSearchResult(e.id(), e.name()))
         .toList();
   }
