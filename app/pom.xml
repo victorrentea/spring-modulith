@@ -17,7 +17,7 @@
     </dependency>
     <dependency>
       <groupId>victor.training</groupId>
-      <artifactId>customer</artifactId>
+      <artifactId>customer-impl</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
@@ -27,7 +27,7 @@
     </dependency>
     <dependency>
       <groupId>victor.training</groupId>
-      <artifactId>notification</artifactId>
+      <artifactId>notification-impl</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
@@ -37,7 +37,7 @@
     </dependency>
     <dependency>
       <groupId>victor.training</groupId>
-      <artifactId>payment</artifactId>
+      <artifactId>payment-impl</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>

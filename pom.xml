@@ -18,13 +18,13 @@
 		<module>shared</module>
 		<module>catalog/catalog-api</module>
 		<module>catalog/catalog-impl</module>
-		<module>customer</module>
+		<module>customer/customer-impl</module>
 		<module>inventory/inventory-api</module>
 		<module>inventory/inventory-impl</module>
-		<module>notification</module>
+		<module>notification/notification-impl</module>
 		<module>order/order-api</module>
 		<module>order/order-impl</module>
-		<module>payment</module>
+		<module>payment/payment-impl</module>
 		<module>shipping/shipping-api</module>
 		<module>shipping/shipping-impl</module>
 		<module>app</module>

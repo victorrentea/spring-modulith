@@ -6,8 +6,9 @@
     <groupId>victor.training</groupId>
     <artifactId>spring-modulith</artifactId>
     <version>1.0</version>
+    <relativePath>../../pom.xml</relativePath>
   </parent>
-  <artifactId>payment</artifactId>
+  <artifactId>notification-impl</artifactId>
   <dependencies>
     <!-- an implementation sees only APIs of other modules, never their implementation -->
     <dependency>

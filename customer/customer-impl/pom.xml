@@ -6,18 +6,13 @@
     <groupId>victor.training</groupId>
     <artifactId>spring-modulith</artifactId>
     <version>1.0</version>
+    <relativePath>../../pom.xml</relativePath>
   </parent>
-  <artifactId>notification</artifactId>
+  <artifactId>customer-impl</artifactId>
   <dependencies>
-    <!-- an implementation sees only APIs of other modules, never their implementation -->
     <dependency>
       <groupId>victor.training</groupId>
       <artifactId>shared</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>victor.training</groupId>
-      <artifactId>order-api</artifactId>
       <version>${project.version}</version>
     </dependency>
   </dependencies>
