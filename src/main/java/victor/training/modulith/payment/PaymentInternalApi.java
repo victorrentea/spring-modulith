@@ -8,7 +8,7 @@ import victor.training.modulith.payment.impl.PaymentGatewayClient;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class PaymentService { // part of the PUBLIC API of payment module
+public class PaymentInternalApi { // part of the PUBLIC API of payment module
   private final PaymentGatewayClient paymentGatewayClient;
 
   public String generatePaymentUrl(long orderId, double total) {

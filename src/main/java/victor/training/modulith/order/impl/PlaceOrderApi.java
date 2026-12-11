@@ -14,7 +14,7 @@ import victor.training.modulith.inventory.InventoryInternalApi;
 import victor.training.modulith.inventory.StockReservationRequestIDto;
 import victor.training.modulith.order.OrderStatus;
 import victor.training.modulith.payment.PaymentResultEvent;
-import victor.training.modulith.payment.PaymentService;
+import victor.training.modulith.payment.PaymentInternalApi;
 import victor.training.modulith.shared.LineItem;
 import victor.training.modulith.shipping.ShippingInternalApi;
 import victor.training.modulith.shipping.ShippingResultEvent;
@@ -31,7 +31,7 @@ public class PlaceOrderApi {
   private final OrderRepo orderRepo;
   private final CatalogInternalApi catalogInternalApi;
   private final InventoryInternalApi inventoryInternalApi;
-  private final PaymentService paymentService;
+  private final PaymentInternalApi paymentInternalApi;
   private final ShippingInternalApi shippingInternalApi;
 
   public record PlaceOrderRequest(
@@ -53,7 +53,7 @@ public class PlaceOrderApi {
         .total(totalPrice);
     orderRepo.save(order);
     inventoryInternalApi.reserveStock(new StockReservationRequestIDto(order.id(), request.items));
-    return paymentService.generatePaymentUrl(order.id(), order.total());
+    return paymentInternalApi.generatePaymentUrl(order.id(), order.total());
   }
 
   @EventListener // synchronous, as before the extraction of payment module
