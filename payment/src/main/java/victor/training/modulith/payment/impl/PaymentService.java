@@ -3,7 +3,7 @@ package victor.training.modulith.payment.impl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import victor.training.modulith.order.PaymentProvider;
+import victor.training.modulith.shared.api.order.PaymentProvider;
 
 @Slf4j
 @Service

@@ -67,11 +67,4 @@ class ArchUnitTest {
         .ignoreDependency(alwaysTrue(), resideInAnyPackage("victor.training.modulith.shared"))
         .check(classes);
   }
-
-//  @ArchTest // TODO Use if all module APIs are moved to shared
-  public void module_internal_apis_are_independent_in_shared(JavaClasses classes) {
-    SlicesRuleDefinition.slices()
-        .matching("victor.training.modulith.shared.api.(*)..*")
-        .should().notDependOnEachOther().check(classes);
-  }
 }

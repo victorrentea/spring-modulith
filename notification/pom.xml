@@ -9,9 +9,10 @@
   </parent>
   <artifactId>notification</artifactId>
   <dependencies>
+    <!-- modules only see each other's APIs, all moved to shared/api/<module> -->
     <dependency>
       <groupId>victor.training</groupId>
-      <artifactId>order</artifactId>
+      <artifactId>shared</artifactId>
       <version>${project.version}</version>
     </dependency>
   </dependencies>

@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.modulith.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
-import victor.training.modulith.inventory.StockUpdatedEvent;
+import victor.training.modulith.shared.api.inventory.StockUpdatedEvent;
 
 // Option B: replicate in catalog the bit of inventory data we need to search by
 @Slf4j

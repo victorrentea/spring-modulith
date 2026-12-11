@@ -9,14 +9,10 @@
   </parent>
   <artifactId>catalog</artifactId>
   <dependencies>
+    <!-- modules only see each other's APIs, all moved to shared/api/<module> -->
     <dependency>
       <groupId>victor.training</groupId>
       <artifactId>shared</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>victor.training</groupId>
-      <artifactId>inventory</artifactId>
       <version>${project.version}</version>
     </dependency>
   </dependencies>
