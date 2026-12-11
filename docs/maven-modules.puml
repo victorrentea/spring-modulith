@@ -1,0 +1,45 @@
+@startuml
+!include <C4/C4_Component>
+
+title Maven modules, without app and shared (generated from mvn dependency:tree by docs/generate-maven-modules-diagram.sh)
+
+LAYOUT_TOP_DOWN()
+
+Container_Boundary(catalog_folder, "catalog/") {
+  Component(catalog_api, "catalog-api", "jar", "API: interfaces, events, DTOs")
+  Component(catalog_impl, "catalog-impl", "jar", "implementation")
+}
+Container_Boundary(customer_folder, "customer/") {
+  Component(customer_impl, "customer-impl", "jar", "implementation")
+}
+Container_Boundary(inventory_folder, "inventory/") {
+  Component(inventory_api, "inventory-api", "jar", "API: interfaces, events, DTOs")
+  Component(inventory_impl, "inventory-impl", "jar", "implementation")
+}
+Container_Boundary(notification_folder, "notification/") {
+  Component(notification_impl, "notification-impl", "jar", "implementation")
+}
+Container_Boundary(order_folder, "order/") {
+  Component(order_api, "order-api", "jar", "API: interfaces, events, DTOs")
+  Component(order_impl, "order-impl", "jar", "implementation")
+}
+Container_Boundary(payment_folder, "payment/") {
+  Component(payment_impl, "payment-impl", "jar", "implementation")
+}
+Container_Boundary(shipping_folder, "shipping/") {
+  Component(shipping_api, "shipping-api", "jar", "API: interfaces, events, DTOs")
+  Component(shipping_impl, "shipping-impl", "jar", "implementation")
+}
+
+Rel(catalog_impl, catalog_api, "depends on")
+Rel(catalog_impl, inventory_api, "depends on")
+Rel(inventory_impl, inventory_api, "depends on")
+Rel(notification_impl, order_api, "depends on")
+Rel(order_impl, catalog_api, "depends on")
+Rel(order_impl, inventory_api, "depends on")
+Rel(order_impl, order_api, "depends on")
+Rel(order_impl, shipping_api, "depends on")
+Rel(payment_impl, order_api, "depends on")
+Rel(shipping_impl, shipping_api, "depends on")
+
+@enduml
