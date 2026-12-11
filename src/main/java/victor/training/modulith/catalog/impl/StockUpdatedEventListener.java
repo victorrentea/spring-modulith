@@ -13,7 +13,8 @@ import victor.training.modulith.inventory.StockUpdatedEvent;
 public class StockUpdatedEventListener {
   private final ProductRepo productRepo;
 
-  @ApplicationModuleListener // = @Async @Transactional(REQUIRES_NEW) @TransactionalEventListener(AFTER_COMMIT)
+  // TEMPORARILY disabled, to prove Option A (join StockView) works alone
+//  @ApplicationModuleListener // = @Async @Transactional(REQUIRES_NEW) @TransactionalEventListener(AFTER_COMMIT)
   // the event is saved in EVENT_PUBLICATION table (outbox) in the publisher's transaction,
   // and marked completed only when this method succeeds => an incomplete one can be republished
   public void onStockUpdated(StockUpdatedEvent event) {

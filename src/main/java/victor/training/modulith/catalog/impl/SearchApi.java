@@ -28,12 +28,14 @@ public class SearchApi {
     // only return items which are currently in stock
     // Option A) JOIN VIEW OF ANOTHER SCHEMA☢️💩
     //  for a long-lived modular monolith
+    // ✅ ProductRepo.searchJoinView joins StockView, a read-only view published by inventory as part of its API
 
     // Option B) REPLICATION if you plan to eject microservices(separate DB) soon
     // We will replicate the stock onto my side, so I don't have to hit them when I need to filter by whether I have stock or not.
-    // ✅ Product.inStock is updated by StockUpdatedEventListener; ProductRepo.search filters on it
+    // (Product.inStock is updated by StockUpdatedEventListener; ProductRepo.search filters on it)
 
-    return productRepo.search(criteria.name, criteria.description, pageRequest)
+    return productRepo.searchJoinView(criteria.name, criteria.description, pageRequest) // Option A
+//  return productRepo.search(criteria.name, criteria.description, pageRequest) // Option B
         .stream()
 //❌    .filter(p->inventoryInternalApi.getStock(p.id()) > 0) // N+1 Query disaster vs DB(here),API(ms)
         .map(e -> new ProductSearchResult(e.id(), e.name()))
