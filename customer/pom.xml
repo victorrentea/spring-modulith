@@ -9,7 +9,6 @@
   </parent>
   <artifactId>customer</artifactId>
   <dependencies>
-    <!-- modules only see each other's APIs, all moved to shared/api/<module> -->
     <dependency>
       <groupId>victor.training</groupId>
       <artifactId>shared</artifactId>

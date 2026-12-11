@@ -12,7 +12,7 @@
     <!-- alphabetical: the components are scanned in this order, so catalog's InitialData runs before inventory's (FK stock->product) -->
     <dependency>
       <groupId>victor.training</groupId>
-      <artifactId>catalog</artifactId>
+      <artifactId>catalog-impl</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
@@ -22,7 +22,7 @@
     </dependency>
     <dependency>
       <groupId>victor.training</groupId>
-      <artifactId>inventory</artifactId>
+      <artifactId>inventory-impl</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
@@ -32,7 +32,7 @@
     </dependency>
     <dependency>
       <groupId>victor.training</groupId>
-      <artifactId>order</artifactId>
+      <artifactId>order-impl</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
@@ -47,7 +47,7 @@
     </dependency>
     <dependency>
       <groupId>victor.training</groupId>
-      <artifactId>shipping</artifactId>
+      <artifactId>shipping-impl</artifactId>
       <version>${project.version}</version>
     </dependency>
   </dependencies>
