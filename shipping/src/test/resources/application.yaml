@@ -1,0 +1,5 @@
+spring.cloud.openfeign.client.config:
+  shipping-provider:
+    url: http://localhost:9999/shipping
+shipping:
+  shipping-from-address: Our Address 99, 12345, Our City

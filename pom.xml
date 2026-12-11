@@ -11,7 +11,19 @@
 	<groupId>victor.training</groupId>
 	<artifactId>spring-modulith</artifactId>
 	<version>1.0</version>
-	<packaging>jar</packaging>
+	<packaging>pom</packaging>
+
+	<modules>
+		<module>shared</module>
+		<module>customer</module>
+		<module>shipping</module>
+		<module>inventory</module>
+		<module>catalog</module>
+		<module>order</module>
+		<module>notification</module>
+		<module>payment</module>
+		<module>app</module>
+	</modules>
 
 	<properties>
 		<java.version>17</java.version>
@@ -125,21 +137,5 @@
 		</dependencies>
 	</dependencyManagement>
 
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-				<configuration>
-					<excludes>
-						<exclude>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-						</exclude>
-					</excludes>
-				</configuration>
-			</plugin>
-		</plugins>
-	</build>
 
 </project>
