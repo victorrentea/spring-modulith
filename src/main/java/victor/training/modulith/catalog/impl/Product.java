@@ -25,6 +25,8 @@ public class Product {
 
   private Double stars;
 
+  private boolean inStock; // replica of inventory data, kept in sync by StockUpdatedEventListener
+
   @OneToMany(mappedBy = "product")
   private List<ProductReview> reviews = new ArrayList<>();
 }

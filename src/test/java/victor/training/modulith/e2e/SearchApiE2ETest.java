@@ -1,7 +1,6 @@
 package victor.training.modulith.e2e;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -75,7 +74,6 @@ public class SearchApiE2ETest {
         .containsExactly(matchId);
   }
 
-  @Disabled("TODO")
   @Nested
   class DoesNotReturnProductsOutOfStock {
     @Test
