@@ -3,7 +3,6 @@ package victor.training.modulith.order.impl;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.event.EventListener;
 import org.springframework.modulith.ApplicationModuleListener;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,11 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 import victor.training.modulith.catalog.CatalogInternalApi;
 import victor.training.modulith.inventory.InventoryInternalApi;
 import victor.training.modulith.inventory.StockReservationRequestIDto;
-import victor.training.modulith.order.OrderStatus;
-import victor.training.modulith.payment.PaymentResultEvent;
-import victor.training.modulith.payment.PaymentInternalApi;
+import victor.training.modulith.order.PaymentProvider;
 import victor.training.modulith.shared.LineItem;
-import victor.training.modulith.shipping.ShippingInternalApi;
 import victor.training.modulith.shipping.ShippingResultEvent;
 
 import java.util.List;
@@ -31,8 +27,7 @@ public class PlaceOrderApi {
   private final OrderRepo orderRepo;
   private final CatalogInternalApi catalogInternalApi;
   private final InventoryInternalApi inventoryInternalApi;
-  private final PaymentInternalApi paymentInternalApi;
-  private final ShippingInternalApi shippingInternalApi;
+  private final PaymentProvider paymentProvider;
 
   public record PlaceOrderRequest(
       @NotEmpty String customerId,
@@ -53,21 +48,7 @@ public class PlaceOrderApi {
         .total(totalPrice);
     orderRepo.save(order);
     inventoryInternalApi.reserveStock(new StockReservationRequestIDto(order.id(), request.items));
-    return paymentInternalApi.generatePaymentUrl(order.id(), order.total());
-  }
-
-  @EventListener // synchronous, as before the extraction of payment module
-  public void onPaymentResultEvent(PaymentResultEvent event) {
-    Order order = orderRepo.findById(event.orderId()).orElseThrow();
-    order.pay(event.ok());
-    if (order.status() == OrderStatus.PAYMENT_APPROVED) {
-      inventoryInternalApi.confirmReservation(order.id());
-      String trackingNumber = shippingInternalApi.requestShipment(order.id(), order.shippingAddress());
-      order.wasScheduleForShipping(trackingNumber);
-    } else {
-      inventoryInternalApi.cancelReservation(order.id());
-    }
-    orderRepo.save(order);
+    return paymentProvider.generatePaymentUrl(order.id(), order.total());
   }
 
   @ApplicationModuleListener
