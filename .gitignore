@@ -34,3 +34,6 @@ prod/
 capture/
 /data.xml
 /instance.dat
+
+# export-diagram.py: board snapshot fetched from claude.ai
+/.board.json
