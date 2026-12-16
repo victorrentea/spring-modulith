@@ -11,7 +11,18 @@
 	<groupId>victor.training</groupId>
 	<artifactId>spring-modulith</artifactId>
 	<version>1.0</version>
-	<packaging>jar</packaging>
+	<packaging>pom</packaging>
+	<modules>
+		<module>shared</module>
+		<module>customer</module>
+		<module>inventory</module>
+		<module>catalog</module>
+		<module>shipping</module>
+		<module>order</module>
+		<module>payment</module>
+		<module>notification</module>
+		<module>app</module>
+	</modules>
 
 	<properties>
 		<java.version>17</java.version>
@@ -109,6 +120,46 @@
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
+				<groupId>victor.training</groupId>
+				<artifactId>shared</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>victor.training</groupId>
+				<artifactId>customer</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>victor.training</groupId>
+				<artifactId>inventory</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>victor.training</groupId>
+				<artifactId>catalog</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>victor.training</groupId>
+				<artifactId>shipping</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>victor.training</groupId>
+				<artifactId>order</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>victor.training</groupId>
+				<artifactId>payment</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>victor.training</groupId>
+				<artifactId>notification</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-dependencies</artifactId>
 				<version>${spring-cloud.version}</version>
@@ -137,18 +188,6 @@
 						<arg>-Xlint:all</arg>
 						<arg>-Xlint:-processing</arg>
 					</compilerArgs>
-				</configuration>
-			</plugin>
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-				<configuration>
-					<excludes>
-						<exclude>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-						</exclude>
-					</excludes>
 				</configuration>
 			</plugin>
 		</plugins>

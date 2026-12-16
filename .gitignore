@@ -37,3 +37,7 @@ capture/
 
 # export-diagram.py: board snapshot fetched from claude.ai
 /adhoc/.board.json
+
+# generated from index.adoc
+/app/src/main/asciidoc/*.svg
+/app/src/main/asciidoc/*.html
