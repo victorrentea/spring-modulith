@@ -1,4 +1,4 @@
-package victor.training.modulith;
+package victor.training.modulith.order.impl;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -6,8 +6,6 @@ import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
-import victor.training.modulith.order.impl.PaymentGatewayWebHookApi;
-import victor.training.modulith.order.impl.PlaceOrderApi;
 import victor.training.modulith.shared.LineItem;
 
 import java.util.List;
@@ -18,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 @RequiredArgsConstructor
 @Profile("local")
-public class InitialData {
+public class OrderInitialData {
   private final PlaceOrderApi placeOrderApi;
   private final PaymentGatewayWebHookApi paymentGatewayWebHookApi;
 
