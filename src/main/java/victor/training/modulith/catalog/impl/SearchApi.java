@@ -25,6 +25,13 @@ public class SearchApi {
           @RequestParam(required = false) PageRequest pageRequest) {
     // 1) JOIN the other schema's VIEW (never TABLE - too) ⭐ CONSISTENCY
       // a VIEW in the inventory schema for the inventory team to preseve some kind of ownership on the actual table styudcutre
+      // 🙁 Most architects hate this joining of views because it tends to quickly degenerate into others selecting from my views rather than calling my APIs. They tend to be overused, abused. People used to querying will not even knock on the door. They'll directly go to the view.
+      //    guarded by an intengration test
+      //   ⚠️remember Bezos - you're fired
+      // 🙁 The moment the queries of one module start depending on the existence of a construct in another schema, that means, one, that your
+      // 1 incremental scripts that build up the database can't be decoupled chains of scripts per module. In other words, they might need to create the view before I get to create another thing on my side.
+      // 2, if I want to integration test my module in isolation, I will have to create their view and tables, and even worse, populate their database tables for the view to return what I expect. So the testing of this flow is messy.
+
     // 2) REPLICATE THEIR data in MY SCHEMA (cleaner)
     // 3) 3rd data storage taht 'flattens the data' ⇒ elastic search
     return productRepo.searchJoinView(criteria.name, criteria.description, pageRequest)
