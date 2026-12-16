@@ -3,6 +3,14 @@
 A modular monolith: each top-level package under `victor.training.modulith` is a module
 (catalog, customer, inventory, order, payment, shipping, notification; `shared` is a shared kernel).
 
+Each module is also a **Maven module** (a folder with its own `pom.xml`), still deployed as ONE app:
+
+- `app` depends on all the others: it holds `ModulithApp`, the configuration and all the tests.
+- A module's `pom.xml` lists only the modules whose classes it uses directly. Adding one is an
+  architecture decision, not a quick fix for a compilation error. Maven refuses cycles.
+- Maven does not hide `impl` packages, and dependencies are transitive: the architecture tests
+  are still needed.
+
 ## Encapsulate every module as much as possible
 
 - A module's **root package is its public face**: only what OTHER modules need to reference lives

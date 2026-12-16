@@ -2,10 +2,10 @@
 # (Works in GitHub, GitLab, BitBucket)
 
 # complex modules managed by a component-team or reviewed by a SME:
-/src/*/java/victor/training/modulith/catalog/** @green-team
-/src/*/java/victor/training/modulith/inventory/** @blue-team
+/catalog/** @green-team
+/inventory/** @blue-team
 
 # shared transverse code:
-/src/test/java/victor/training/modulith/**/Arch* @platform @elders
+/app/src/test/java/victor/training/modulith/**/Arch* @platform @elders
 
 # the rest of the modules - free to edit by any feature-team
