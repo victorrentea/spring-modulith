@@ -17,6 +17,8 @@ spring.cloud.openfeign.client.config:
 shipping:
   shipping-from-address: Our Address 99, 12345, Our City
 spring:
+  modulith:
+    republish-outstanding-events-on-restart: true # retry EVENT_PUBLICATION rows left incomplete
   jpa:
     properties:
       jakarta:

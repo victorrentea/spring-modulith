@@ -45,10 +45,14 @@ public class SearchApi {
     //    how?
     //    😡 Someone somehow gets a contract signed with a client that forces us to use their shitty integration platform.
     //      TIBCO, ESB, Camel, IBM BizStock
+    //    ❤️ Consistent Eventevent dispatched via an in-memory, in-thread, in-tx event bus
+    //     ---- eventual consistency
+    //    ❤️ Have them insert the event they want to publish to me somewhere in a database table, and me, immediately after or on a schedule, pull that table. It's a sort of do-it-yourself message listener in my own database. Implement this with Spring Modulith.
+      //      switch to bellow when planning in next sprint to spit out module > microseervice
     //    ❤️ via Message Broker: Kafka, ActiveMQ, SQS, ServiceBus - not 100% consistent,
     //      unless you CDC/debezium to tail the rows inserted into an OUTBOX TABLE (pattern)
-    //    ❤️ event dispatched via an in-memory, in-thread, in-tx event bus
-    //
+
+
 
 
 
