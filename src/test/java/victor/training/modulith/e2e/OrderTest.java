@@ -10,7 +10,7 @@ import victor.training.modulith.inventory.InventoryInternalApi;
 import victor.training.modulith.order.OrderStatus;
 import victor.training.modulith.order.impl.*;
 import victor.training.modulith.order.PlaceOrderRequest;
-import victor.training.modulith.saga.impl.PlaceOrderApi;
+import victor.training.modulith.api.impl.PlaceOrderApi;
 import victor.training.modulith.payment.PaymentGatewayClient;
 import victor.training.modulith.payment.impl.PaymentGatewayWebHookApi;
 import victor.training.modulith.shipping.ShippingInternalApi;
