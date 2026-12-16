@@ -17,7 +17,7 @@ public class Stock {
   @Id
   @GeneratedValue(generator = "stock_seq")
   private Long id;
-
+//private Long tenantId;
 // ❌ don't reference other module's @Entity directly
 //  @ManyToOne
 //  private Product product;
