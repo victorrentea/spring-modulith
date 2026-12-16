@@ -36,4 +36,4 @@ capture/
 /instance.dat
 
 # export-diagram.py: board snapshot fetched from claude.ai
-/.board.json
+/adhoc/.board.json
