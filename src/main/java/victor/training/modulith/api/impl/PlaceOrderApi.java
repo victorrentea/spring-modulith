@@ -1,4 +1,4 @@
-package victor.training.modulith.saga.impl;
+package victor.training.modulith.api.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;

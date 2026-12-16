@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import victor.training.modulith.order.OrderInternalApi;
 
 // Webhook = HTTP call back to me from a third party (Stripe, PayPal): "I got the money".
-// payment -> order is fine now: order no longer calls payment (the saga does), so no cycle.
+// payment -> order is fine now: order no longer calls payment (the api orchestrator does), so no cycle.
 @RestController
 @RequiredArgsConstructor
 public class PaymentGatewayWebHookApi {

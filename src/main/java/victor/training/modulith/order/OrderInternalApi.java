@@ -1,6 +1,6 @@
 package victor.training.modulith.order;
 
-// order no longer calls payment: the saga module on top orchestrates both
+// order no longer calls payment: the api module on top orchestrates both
 public interface OrderInternalApi {
   record PlacedOrder(long orderId, double total) {
   }
