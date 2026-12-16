@@ -22,7 +22,7 @@ Modules cannot form dependency cycles.
 Expand the hints if needed, and keep running `ArchSpringModulithTest`:
 1. In `GetProductApi` return the stock in the response.
 - `catalog` should not access any internal class of `inventory` module (run tests).
-- Enable and Pass `GetProductE2ETest`.
+- Enable and Pass `GetProductApiE2ETest`.
 - <details><summary>Hint</summary>Retrieve the stock item number via a call to a new method in `InventoryInternalApi`</details>
 
 2. Extract payment-related classes out of `order` module into a new `payment` module.
@@ -32,8 +32,8 @@ Expand the hints if needed, and keep running `ArchSpringModulithTest`:
   - <details><summary>Hint to fix cycle:Solution#2</summary>Introduce an interface in one of the modules implemented in the other (aka Dependency Inversion). Which module should hold the interface?</details>
 - Encapsulate the new `payment` module: hide as many classes exposing as few classes to other modules
   - <details><summary>Hint</summary>Move classes in a subpackage, like 'impl'</details>
-3. `SearchProductApi` should only return products in stock
-    - Test `SearchProductsApiTest` should pass.
+3. `SearchApi` should only return products in stock
+    - Tests in `SearchApiE2ETest` should pass.
 
     1. <details><summary>Option</summary>Search for matching products and join in-memory with all stock. Or vice-versa.</details>
     1. <details><summary>Option</summary>JOIN Stock via SQL/JPQL😐</details>

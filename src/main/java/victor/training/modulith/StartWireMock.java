@@ -9,7 +9,7 @@ import java.util.Arrays;
 // support class: simulate 3rd party endpoints
 public class StartWireMock {
   public static void main(String[] args) throws IOException {
-    File rootFolder = new File(".", "src/test/resources/wiremock");
+    File rootFolder = new File(".", "src/main/resources/wiremock");
     File mappingsFolder = new File(rootFolder, "mappings");
     System.out.println("*.json mappings stubs expected at " + mappingsFolder.getAbsolutePath());
     var jsonFound = Arrays.stream(mappingsFolder.listFiles()).filter(File::isFile).anyMatch(f -> f.getName().endsWith(".json"));

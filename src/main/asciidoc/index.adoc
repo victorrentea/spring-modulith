@@ -7,7 +7,7 @@ plantuml::{moduliths}/components.puml[format=svg,title="Overall component overvi
 
 
 == Customer
-plantuml::{moduliths}/module-customer.puml[format=svg,title="Inventory component overview"]
+plantuml::{moduliths}/module-customer.puml[format=svg,title="Customer component overview"]
 include::{moduliths}/module-customer.adoc[]
 
 == Catalog
