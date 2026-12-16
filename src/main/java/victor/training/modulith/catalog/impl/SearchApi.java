@@ -6,6 +6,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import victor.training.modulith.inventory.InventoryInternalApi;
 
 import java.util.List;
 
@@ -14,8 +15,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SearchApi {
   private final ProductRepo productRepo;
+    private final InventoryInternalApi inventoryInternalApi;
 
-  public record ProductSearchCriteria(String name, String description) { }
+    public record ProductSearchCriteria(String name, String description) { }
 
   public record ProductSearchResult(long id, String name) {  }
 
@@ -36,6 +38,8 @@ public class SearchApi {
     // 3) 3rd data storage taht 'flattens the data' ⇒ elastic search
     return productRepo.searchJoinView(criteria.name, criteria.description, pageRequest)
             .stream()
+            // N+1 query jr. problem
+//            .filter(product -> inventoryInternalApi.getStockByProduct(product.id()))
             .map(e -> new ProductSearchResult(e.id(), e.name()))
             .toList();
   }

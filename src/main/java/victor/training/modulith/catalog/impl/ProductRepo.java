@@ -29,7 +29,6 @@ public interface ProductRepo extends JpaRepository<Product, Long> {
       AND stock.stock > 0""")
   List<Product> searchJoinView(String name,  String description,  PageRequest pageRequest);
 
-
   @Query("""
       SELECT product FROM Product product
       JOIN Stock stock ON product.id = stock.productId
