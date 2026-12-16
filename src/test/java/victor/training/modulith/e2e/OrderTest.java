@@ -11,7 +11,6 @@ import victor.training.modulith.order.OrderStatus;
 import victor.training.modulith.order.impl.*;
 import victor.training.modulith.order.impl.PlaceOrderApi.PlaceOrderRequest;
 import victor.training.modulith.payment.PaymentGatewayClient;
-import victor.training.modulith.payment.PaymentGatewayWebHookApi;
 import victor.training.modulith.shipping.ShippingInternalApi;
 
 import java.util.List;
@@ -35,8 +34,6 @@ public class OrderTest {
   @Autowired
   PlaceOrderApi placeOrderApi;
   @Autowired
-  PaymentGatewayWebHookApi paymentGatewayWebHookApi;
-  @Autowired
   OrderRepo orderRepo;
 
   @Test
@@ -52,10 +49,10 @@ public class OrderTest {
   }
 
   @Test
-  void paymentGatewayCallbackUpdatesTheOrder() {
+  void paymentResultUpdatesTheOrder() {
     Long orderId = orderRepo.save(new Order()).id();
 
-    paymentGatewayWebHookApi.confirmPayment(orderId, true);
+    placeOrderApi.setPaid(orderId, true); // the listener is @Async: test the logic it delegates to
 
     verify(shippingModule).requestShipment(eq(orderId), any());
     Order order = orderRepo.findById(orderId).orElseThrow();

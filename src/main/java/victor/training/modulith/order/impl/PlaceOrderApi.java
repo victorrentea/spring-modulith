@@ -11,8 +11,11 @@ import org.springframework.web.bind.annotation.RestController;
 import victor.training.modulith.catalog.CatalogInternalApi;
 import victor.training.modulith.inventory.InventoryInternalApi;
 import victor.training.modulith.inventory.StockReservationRequestIDto;
+import victor.training.modulith.order.OrderStatus;
+import victor.training.modulith.payment.PaymentResultEvent;
 import victor.training.modulith.payment.PaymentService;
 import victor.training.modulith.shared.LineItem;
+import victor.training.modulith.shipping.ShippingInternalApi;
 import victor.training.modulith.shipping.ShippingResultEvent;
 
 import java.util.List;
@@ -28,6 +31,7 @@ public class PlaceOrderApi {
   private final CatalogInternalApi catalogInternalApi;
   private final InventoryInternalApi inventoryInternalApi;
   private final PaymentService paymentService;
+  private final ShippingInternalApi shippingInternalApi;
 
   public record PlaceOrderRequest(
       @NotEmpty String customerId,
@@ -49,6 +53,24 @@ public class PlaceOrderApi {
     orderRepo.save(order);
     inventoryInternalApi.reserveStock(new StockReservationRequestIDto(order.id(), request.items));
     return paymentService.generatePaymentUrl(order.id(), order.total());
+  }
+
+  @ApplicationModuleListener // after payment's transaction commits, async, in a new transaction
+  public void onPaymentResultEvent(PaymentResultEvent event) {
+    setPaid(event.orderId(), event.ok());
+  }
+
+  public void setPaid(long orderId, boolean ok) {
+    Order order = orderRepo.findById(orderId).orElseThrow();
+    order.pay(ok);
+    if (order.status() == OrderStatus.PAYMENT_APPROVED) {
+      inventoryInternalApi.confirmReservation(order.id());
+      String trackingNumber = shippingInternalApi.requestShipment(order.id(), order.shippingAddress());
+      order.wasScheduleForShipping(trackingNumber);
+    } else {
+      inventoryInternalApi.cancelReservation(order.id());
+    }
+    orderRepo.save(order);
   }
 
   @ApplicationModuleListener
