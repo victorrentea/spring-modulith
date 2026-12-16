@@ -18,7 +18,12 @@ public interface ProductRepo extends JpaRepository<Product, Long> {
   List<Product> searchByNameLikeIgnoreCase(String namePart, PageRequest pageRequest);
 
   // #1 migrate data to Product:inStock:boolean - if we plan to extract a microservice out
-  //  List<Product> searchByNameLikeIgnoreCaseAndInStockTrue(String namePart, PageRequest pageRequest);
+  @Query("""
+      SELECT product FROM Product product
+      WHERE UPPER(product.name) LIKE UPPER('%' || :name || '%')
+      AND UPPER(product.description) LIKE UPPER('%' || :description || '%')
+      AND product.inStock = true""")
+  List<Product> searchInStock(String name, String description, PageRequest pageRequest);
 
   // #2 join a VIEW exposed by inventory - if we keep on modulith for longer
   @Query("""

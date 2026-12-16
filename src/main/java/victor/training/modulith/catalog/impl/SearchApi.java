@@ -55,7 +55,7 @@ public class SearchApi {
 
 
     // 3) 3rd data storage taht 'flattens the data' ⇒ elastic search
-    return productRepo.searchJoinView(criteria.name, criteria.description, pageRequest)
+    return productRepo.searchInStock(criteria.name, criteria.description, pageRequest)
             .stream()
             // N+1 query jr. problem
 //            .filter(product -> inventoryInternalApi.getStockByProduct(product.id()))
