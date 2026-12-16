@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.modulith.test.ApplicationModuleTest;
 import org.springframework.modulith.test.PublishedEvents;
+import victor.training.modulith.payment.impl.PaymentGatewayClient;
+import victor.training.modulith.payment.impl.PaymentGatewayWebHookApi;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
