@@ -1,4 +1,4 @@
-package victor.training.modulith.api.impl;
+package victor.training.modulith.order.impl;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -6,8 +6,7 @@ import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
-import victor.training.modulith.order.OrderInternalApi;
-import victor.training.modulith.order.PlaceOrderRequest;
+import victor.training.modulith.payment.PaymentGatewayWebHookApi;
 import victor.training.modulith.shared.LineItem;
 
 import java.util.List;
@@ -20,19 +19,19 @@ import java.util.concurrent.TimeUnit;
 @Profile("local")
 public class OrderInitialData {
   private final PlaceOrderApi placeOrderApi;
-  private final OrderInternalApi orderInternalApi;
+  private final PaymentGatewayWebHookApi paymentGatewayWebHookApi;
 
   @EventListener(ApplicationStartedEvent.class)
   void initialData() {
     CompletableFuture.runAsync(() -> {
       try {
-        var placeOrderRequest = new PlaceOrderRequest(
+        var placeOrderRequest = new PlaceOrderApi.PlaceOrderRequest(
             "margareta",
             List.of(new LineItem(1L, 1)),
             "K2");
         placeOrderApi.placeOrder(placeOrderRequest);
         log.info("Placed Initial Order");
-        orderInternalApi.setPaid(1L, true); // as if the payment gateway called us back
+        paymentGatewayWebHookApi.confirmPayment(1L, true);
         log.info("Paid Initial Order");
       } catch (Exception e) {
         log.error("Error while placing initial order", e);

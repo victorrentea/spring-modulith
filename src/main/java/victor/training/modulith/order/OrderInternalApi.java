@@ -1,11 +1,11 @@
 package victor.training.modulith.order;
 
-// order no longer calls payment: the api module on top orchestrates both
-public interface OrderInternalApi {
-  record PlacedOrder(long orderId, double total) {
-  }
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
-  PlacedOrder placeOrder(PlaceOrderRequest request);
+@Service
+@RequiredArgsConstructor
+public class OrderInternalApi {
 
-  void setPaid(long orderId, boolean ok);
 }
