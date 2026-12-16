@@ -10,12 +10,13 @@ A modular monolith: each top-level package under `victor.training.modulith` is a
   the `XxxSpi` interfaces it needs others to implement, and the DTOs/enums those carry.
 - **Everything else is hidden** in sub-packages (`impl`, `in.rest`, `out.infra`, ...): entities,
   repositories, REST controllers, webhooks, Feign clients and their config, services, initial data.
-- Name the entry point `<Module>InternalApi` (e.g. `PaymentInternalApi`, `InventoryInternalApi`),
+- Name the entry point `<Module>InternalApi` (e.g. `OrderInternalApi`, `InventoryInternalApi`),
   never `XxxService`.
 - Other modules talk to a module only through its root package; never import another module's
-  sub-packages. No cycles: to call back a module that already
-  calls you, invert the dependency: define an interface ending in `Spi` in YOUR root package and let the
-  other module implement it in its `impl` (e.g. `PaymentResultSpi`, implemented by order).
+  sub-packages. No cycles: if two modules need each other,
+  invert one dependency: the core module defines an interface ending in `Spi` in ITS root package, and
+  the supporting module (replaceable, possibly one of many) implements it in its `impl`
+  (e.g. `order.PaymentSpi`, implemented by payment).
 - Each module enables only its own Feign clients (its own `@EnableFeignClients(clients = ...)` config).
 
 `ArchSpringModulithTest` and `ArchUnitTest` enforce this: run them after every change.
