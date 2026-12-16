@@ -2,6 +2,7 @@ package victor.training.modulith.inventory;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import victor.training.modulith.inventory.model.StockReservation;
 import victor.training.modulith.inventory.repo.StockRepo;
 import victor.training.modulith.inventory.repo.StockReservationRepo;
 import victor.training.modulith.inventory.service.StockService;
@@ -23,5 +24,14 @@ public class InventoryInternalApi {
 
   public void cancelReservation(Long orderId) {
     stockService.cancelReservation(orderId);
+  }
+
+  public int getStockByProduct(long productId) {
+    // as the sales team said: items reserved by unpaid orders are not for sale
+    int reservedCount = stockReservationRepo.getStockReservationsByProductId(productId).stream()
+        .mapToInt(StockReservation::items)
+        .sum();
+    // 👴🏻 elder's PR comment on your slop
+    return stockService.getStockByProduct(productId) - reservedCount;
   }
 }

@@ -51,6 +51,12 @@ public class StockService {
     stockReservationRepo.deleteAllByOrderId(orderId);
   }
 
+  public int getStockByProduct(long productId) {
+    return stockRepo.findByProductId(productId)
+        .map(Stock::items)
+        .orElse(0); // no stock row yet = nothing on the shelf
+  }
+
   public void cancelReservation(Long orderId) {
     // omitted for demo
   }
