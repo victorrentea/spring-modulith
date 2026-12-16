@@ -21,12 +21,15 @@ public class SearchApi {
 
   @GetMapping("catalog/search")
   public List<ProductSearchResult> search(
-      @RequestParam ProductSearchCriteria criteria,
-      @RequestParam(required = false) PageRequest pageRequest) {
-    // TODO only return items which are currently in stock
-    return productRepo.search(criteria.name, criteria.description, pageRequest)
-        .stream()
-        .map(e -> new ProductSearchResult(e.id(), e.name()))
-        .toList();
+          @RequestParam ProductSearchCriteria criteria,
+          @RequestParam(required = false) PageRequest pageRequest) {
+    // 1) JOIN the other schema's VIEW (never TABLE - too) ⭐ CONSISTENCY
+      // a VIEW in the inventory schema for the inventory team to preseve some kind of ownership on the actual table styudcutre
+    // 2) REPLICATE THEIR data in MY SCHEMA (cleaner)
+    // 3) 3rd data storage taht 'flattens the data' ⇒ elastic search
+    return productRepo.searchJoinView(criteria.name, criteria.description, pageRequest)
+            .stream()
+            .map(e -> new ProductSearchResult(e.id(), e.name()))
+            .toList();
   }
 }
