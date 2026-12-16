@@ -8,7 +8,7 @@ import victor.training.modulith.payment.impl.PaymentGatewayClient;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-// the ONLY door into payment (+ PaymentResultEvent); everything else is hidden in payment.impl
+// the ONLY door into payment (+ PaymentResultSpi, the way out); everything else is hidden in payment.impl
 public class PaymentInternalApi {
   private final PaymentGatewayClient paymentGatewayClient;
 

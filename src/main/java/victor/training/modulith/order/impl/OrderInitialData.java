@@ -6,6 +6,7 @@ import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
+import victor.training.modulith.payment.PaymentResultSpi;
 import victor.training.modulith.shared.LineItem;
 
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.concurrent.TimeUnit;
 @Profile("local")
 public class OrderInitialData {
   private final PlaceOrderApi placeOrderApi;
+  private final PaymentResultSpi paymentResultSpi;
 
   @EventListener(ApplicationStartedEvent.class)
   void initialData() {
@@ -29,7 +31,7 @@ public class OrderInitialData {
             "K2");
         placeOrderApi.placeOrder(placeOrderRequest);
         log.info("Placed Initial Order");
-        placeOrderApi.setPaid(1L, true); // as if the gateway confirmed: payment's webhook is hidden in payment.impl
+        paymentResultSpi.onPaymentResult(1L, true); // as if the gateway confirmed the payment
         log.info("Paid Initial Order");
       } catch (Exception e) {
         log.error("Error while placing initial order", e);
