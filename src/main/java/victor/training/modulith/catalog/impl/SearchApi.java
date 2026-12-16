@@ -34,7 +34,26 @@ public class SearchApi {
       // 1 incremental scripts that build up the database can't be decoupled chains of scripts per module. In other words, they might need to create the view before I get to create another thing on my side.
       // 2, if I want to integration test my module in isolation, I will have to create their view and tables, and even worse, populate their database tables for the view to return what I expect. So the testing of this flow is messy.
 
-    // 2) REPLICATE THEIR data in MY SCHEMA (cleaner)
+    // 2) REPLICATE THEIR data in MY SCHEMA (cleaner design)
+    //  how? when do I replicate?
+    //  a) polling from time to time (eg 5 min) Every 5 minutes I knock on their door asking them what's new. I can't possibly download all the stocks every 5 minutes, can I?
+    //  b) them vpushing by then calling me: they call me every time they change their data
+    //    ❌ too often = Every time someone buys a product,
+    //    ❌ The direction of the coupling goes from the critical backbone (CHECKOUT)
+    //      to the peripheral, low-importance concern of searching
+    //  c) they publish an event ❤️
+    //    how?
+    //    😡 Someone somehow gets a contract signed with a client that forces us to use their shitty integration platform.
+    //      TIBCO, ESB, Camel, IBM BizStock
+    //    ❤️ via Message Broker: Kafka, ActiveMQ, SQS, ServiceBus - not 100% consistent,
+    //      unless you CDC/debezium to tail the rows inserted into an OUTBOX TABLE (pattern)
+    //    ❤️ event dispatched via an in-memory, in-thread, in-tx event bus
+    //
+
+
+
+
+
     // 3) 3rd data storage taht 'flattens the data' ⇒ elastic search
     return productRepo.searchJoinView(criteria.name, criteria.description, pageRequest)
             .stream()
