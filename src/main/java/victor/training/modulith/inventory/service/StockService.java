@@ -22,6 +22,12 @@ public class StockService {
   private final StockReservationRepo stockReservationRepo;
   private final ApplicationEventPublisher applicationEventPublisher;
 
+  // C# analogy: the whole method body wrapped in
+  //   using var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled);
+  //   ... ; scope.Complete();   // commit at the end, rollback if an exception escapes
+  //   (or db.Database.BeginTransaction() + Commit() around one DbContext); Spring opens it
+  //   for you through a proxy, so it applies only when called from another bean.
+  //   Listeners of events published inside (@EventListener) run in this same transaction.
   @Transactional
   public void reserveStock(long orderId, List<LineItem> items) {
     for (var item : items) {

@@ -14,6 +14,11 @@ public class StockUpdatedEventListener {
 
   // in-memory, in-thread, in-tx: runs inside inventory's transaction, before it commits
   // ⇒ the replica can't drift, but a failure here rolls back inventory's change too
+  // C# analogy: a MediatR INotificationHandler<StockUpdatedEvent>.Handle(), run by
+  //   `await mediator.Publish(new StockUpdatedEvent(...))` in-process, sequentially,
+  //   inside the same DbContext transaction/TransactionScope as the publisher.
+  //   (plain C# `event` + delegates is the same idea, without DI)
+  //   ≠ @ApplicationModuleListener ≈ MassTransit consumer fed from an outbox, after commit
   @EventListener
   public void onStockUpdated(StockUpdatedEvent event) {
     Product product = productRepo.findById(event.productId()).orElseThrow();
